@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -746,7 +745,15 @@ document.getElementById("userInput")
     }
 });
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("M.A.R.V.I.S. Offline Ready"))
+            .catch(error => console.error("Service Worker Error:", error));
+    });
+}
+</script>
 </body>
 </html>
 
